@@ -6,7 +6,7 @@ import logging
 from aiogram import Bot, Dispatcher
 
 from src.config import get_config
-from src.handlers import commands, messages
+from src.handlers import commands, messages, deploy
 
 # Configure logging
 logging.basicConfig(
@@ -26,6 +26,7 @@ async def main() -> None:
 
     # Register routers
     dp.include_router(commands.router)
+    dp.include_router(deploy.router)
     dp.include_router(messages.router)
 
     logger.info("Starting support bot...")

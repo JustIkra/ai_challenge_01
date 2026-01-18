@@ -39,6 +39,14 @@ class Config:
     # Paths
     system_prompt_path: Path
 
+    # Deploy settings
+    ssh_host: str
+    project_path: str
+    admin_user_id: int
+    deploy_timeout: int
+    git_repo_url: str
+    default_branch: str
+
     @classmethod
     def from_env(cls) -> "Config":
         """Load configuration from environment variables."""
@@ -67,6 +75,13 @@ class Config:
             max_output_length=int(os.getenv("MAX_OUTPUT_LENGTH", "4000")),
             agent_timeout=float(os.getenv("AGENT_TIMEOUT", "30.0")),
             system_prompt_path=Path(__file__).parent / "prompts" / "system.txt",
+            # Deploy settings
+            ssh_host=os.getenv("SSH_HOST", ""),
+            project_path=os.getenv("PROJECT_PATH", "~/projects/demo"),
+            admin_user_id=int(os.getenv("ADMIN_USER_ID", "0")),
+            deploy_timeout=int(os.getenv("DEPLOY_TIMEOUT", "600")),
+            git_repo_url=os.getenv("GIT_REPO_URL", ""),
+            default_branch=os.getenv("DEFAULT_BRANCH", "main"),
         )
 
     def get_system_prompt(self) -> str:
