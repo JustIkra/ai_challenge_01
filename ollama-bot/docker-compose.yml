@@ -1,0 +1,11 @@
+services:
+  bot:
+    build: .
+    container_name: ollama-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
