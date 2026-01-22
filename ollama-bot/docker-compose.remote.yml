@@ -1,0 +1,41 @@
+# Remote deployment for servers with NVIDIA GPUs
+# Example: 2x RTX 3090 with Qwen 2.5 72B
+#
+# Deploy:
+#   scp -r ollama-bot/ user@server:~/
+#   ssh user@server "cd ollama-bot && docker compose -f docker-compose.remote.yml up -d"
+#   ssh user@server "docker exec ollama ollama pull qwen2.5:72b"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  bot:
+    build: .
+    container_name: ollama-bot
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    env_file:
+      - .env
+
+volumes:
+  ollama_data:

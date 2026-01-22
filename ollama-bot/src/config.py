@@ -10,8 +10,8 @@ class Settings(BaseSettings):
     telegram_bot_token: str
 
     # Ollama
-    ollama_host: str = "http://host.docker.internal:11434"
-    model_name: str = "qwen2.5:7b"
+    ollama_host: str = "http://ollama:11434"  # Docker network default
+    model_name: str = "qwen2.5:72b"  # 72B for GPU servers
     context_size: int = 8192
     temperature: float = 0.3
 
