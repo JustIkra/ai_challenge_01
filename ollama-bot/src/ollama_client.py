@@ -66,6 +66,7 @@ class OllamaClient:
             "options": {
                 "num_ctx": settings.context_size,
                 "temperature": settings.temperature,
+                "num_predict": settings.max_tokens,  # Limit response length
             },
         }
 

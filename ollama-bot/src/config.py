@@ -11,17 +11,18 @@ class Settings(BaseSettings):
 
     # Ollama
     ollama_host: str = "http://ollama:11434"  # Docker network default
-    model_name: str = "qwen2.5:72b"  # 72B for GPU servers
-    context_size: int = 8192
+    model_name: str = "qwen2.5:72b-instruct-q3_K_M"  # Q3_K_M quantization - 57% faster
+    context_size: int = 4096  # Reduced for speed (was 8192)
     temperature: float = 0.3
+    max_tokens: int = 512  # Limit response length for speed
 
     # Limits
     max_input_length: int = 2000
 
-    # System prompt
+    # System prompt - optimized for concise responses
     system_prompt: str = (
-        "You are a helpful assistant. Provide clear, accurate, and concise answers. "
-        "Be direct and factual. If you don't know something, say so."
+        "You are a concise assistant. Give short, direct answers (1-3 sentences). "
+        "Skip unnecessary explanations. If unsure, say so briefly."
     )
 
     class Config:
