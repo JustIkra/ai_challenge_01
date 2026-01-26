@@ -1,6 +1,6 @@
 # Ollama Telegram Bot
 
-Local LLM assistant powered by Qwen 2.5 7B through Ollama. Runs entirely offline on your Mac.
+Local LLM data analyst powered by Qwen 2.5 through Ollama. Analyze CSV, JSON, and log files with natural language questions - entirely offline!
 
 ## Prerequisites
 
@@ -48,9 +48,35 @@ docker-compose logs -f bot
 
 ## Usage
 
-- Send any text message to get a response
+### Data Analysis (Day 29)
+
+1. Send a data file (CSV, JSON, or log) to the bot
+2. Ask questions in natural language:
+   - "What errors occur most frequently?"
+   - "Show me the top 5 endpoints by response time"
+   - "Where do users drop off?"
+   - "Summarize the main issues"
+
+### Commands
+
 - `/start` - Show welcome message
-- `/clear` - Clear conversation history
+- `/clear` - Clear conversation history and uploaded data
+- `/data` - Show currently loaded data info
+
+### Supported File Types
+
+| Format | Example |
+|--------|---------|
+| CSV | `server_logs.csv` - structured data with columns |
+| JSON | `events.json` - arrays of objects |
+| Log files | `nginx.log`, `app.log` - plain text logs |
+
+### Test Data
+
+Test files are included in `test_data/`:
+- `server_logs.csv` - API logs with errors and response times
+- `nginx_access.log` - Nginx access logs
+- `app_events.json` - User behavior events (page views, purchases, bounces)
 
 ## Configuration
 
@@ -59,9 +85,9 @@ docker-compose logs -f bot
 | `TELEGRAM_BOT_TOKEN` | required | Bot token from BotFather |
 | `OLLAMA_HOST` | `http://host.docker.internal:11434` | Ollama API URL |
 | `MODEL_NAME` | `qwen2.5:72b-instruct-q3_K_M` | Model to use |
-| `CONTEXT_SIZE` | `4096` | Context window in tokens |
+| `CONTEXT_SIZE` | `8192` | Context window (increased for data analysis) |
 | `TEMPERATURE` | `0.3` | Generation temperature |
-| `MAX_TOKENS` | `512` | Max response tokens |
+| `MAX_TOKENS` | `1024` | Max response tokens |
 | `MAX_INPUT_LENGTH` | `2000` | Max input message length |
 
 ## Optimization (Day 28)
