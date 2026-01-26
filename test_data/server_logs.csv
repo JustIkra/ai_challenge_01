@@ -1,0 +1,31 @@
+timestamp,level,service,endpoint,status_code,response_time_ms,user_id,error_message
+2024-01-26 10:00:01,INFO,api,/api/auth/login,200,45,user_123,
+2024-01-26 10:00:02,INFO,api,/api/users/profile,200,32,user_123,
+2024-01-26 10:00:05,ERROR,api,/api/payments/process,500,1205,user_456,Database connection timeout
+2024-01-26 10:00:08,INFO,api,/api/products/list,200,78,user_789,
+2024-01-26 10:00:12,WARN,api,/api/auth/login,401,23,user_999,Invalid credentials
+2024-01-26 10:00:15,ERROR,api,/api/payments/process,500,1543,user_321,Database connection timeout
+2024-01-26 10:00:18,INFO,api,/api/cart/add,200,56,user_123,
+2024-01-26 10:00:22,ERROR,api,/api/upload/image,413,12,user_456,File too large
+2024-01-26 10:00:25,INFO,api,/api/products/search,200,234,user_789,
+2024-01-26 10:00:30,ERROR,api,/api/payments/process,500,2001,user_654,Database connection timeout
+2024-01-26 10:00:35,WARN,api,/api/auth/login,401,18,user_888,Invalid credentials
+2024-01-26 10:00:40,INFO,api,/api/orders/create,201,189,user_123,
+2024-01-26 10:00:45,ERROR,api,/api/notifications/send,503,5023,user_456,External service unavailable
+2024-01-26 10:00:50,INFO,api,/api/users/profile,200,28,user_789,
+2024-01-26 10:00:55,ERROR,api,/api/payments/process,500,1876,user_111,Database connection timeout
+2024-01-26 10:01:00,INFO,api,/api/auth/logout,200,15,user_123,
+2024-01-26 10:01:05,WARN,api,/api/auth/login,429,8,user_999,Rate limit exceeded
+2024-01-26 10:01:10,ERROR,api,/api/payments/process,500,1654,user_222,Database connection timeout
+2024-01-26 10:01:15,INFO,api,/api/products/detail,200,67,user_333,
+2024-01-26 10:01:20,ERROR,api,/api/search/index,500,3456,user_444,Elasticsearch cluster unavailable
+2024-01-26 10:01:25,INFO,api,/api/cart/checkout,200,456,user_555,
+2024-01-26 10:01:30,WARN,api,/api/auth/login,401,21,user_666,Invalid credentials
+2024-01-26 10:01:35,ERROR,api,/api/payments/process,500,1987,user_777,Database connection timeout
+2024-01-26 10:01:40,INFO,api,/api/users/settings,200,43,user_888,
+2024-01-26 10:01:45,ERROR,api,/api/reports/generate,504,30000,user_999,Gateway timeout
+2024-01-26 10:01:50,INFO,api,/api/auth/refresh,200,34,user_123,
+2024-01-26 10:01:55,ERROR,api,/api/payments/process,500,2234,user_234,Database connection timeout
+2024-01-26 10:02:00,WARN,api,/api/upload/image,400,5,user_345,Invalid file format
+2024-01-26 10:02:05,INFO,api,/api/products/list,200,89,user_456,
+2024-01-26 10:02:10,ERROR,api,/api/payments/process,500,1432,user_567,Database connection timeout
