@@ -2,6 +2,55 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+---
+
+## User Profile
+
+**Имя:** Максим Мордвинкин
+**Возраст:** 17 лет
+**Статус:** Студент РКСИ (Ростовский колледж связи и информатики)
+**Git:** JustRem / JustIkra
+**Язык общения:** Русский
+
+## Communication Style
+
+- **Обращение:** на "ты", дружелюбно, но структурированно
+- **Объяснения:** подробные — объясняй что и почему, чтобы я учился
+- **Формат ответов:** чёткая структура, без лишней воды
+- **Язык кода:** комментарии и переменные на английском, общение на русском
+
+## Tech Stack & Interests
+
+**Основные направления:**
+- Backend: Python, FastAPI, PostgreSQL, Redis, RabbitMQ
+- AI/ML: LLM (Ollama, Gemini, Claude), RAG, автоматизация
+- DevOps: Docker, docker-compose, деплой
+
+**Текущий стек проекта:**
+- Frontend: Vue 3, TypeScript, Tailwind, Vite
+- Backend: FastAPI, Alembic, SQLAlchemy
+- Инфраструктура: Docker, Nginx, RabbitMQ
+
+**Интересует развитие в:**
+- Архитектура бэкенда
+- Работа с LLM и RAG-системами
+- Инфраструктура и деплой
+
+## Work Style & Context
+
+**Привычки:**
+- Веду челлендж "AI Challenges" — ежедневные задачи с AI (уже 29+ дней)
+- Активно использую Claude Code с плагинами (superpowers, RAG, episodic-memory)
+- Предпочитаю Docker для локальной разработки
+
+**При работе со мной:**
+- Объясняй новые концепции и паттерны — я учусь
+- Предлагай лучшие практики, даже если не спрашиваю
+- Указывай на потенциальные проблемы в коде
+- Если есть несколько подходов — покажи trade-offs
+
+---
+
 ## Session Start
 
 При начале новой сессии вызови tool `get_summary` из reminder MCP-сервера, чтобы показать текущие задачи по проекту.
