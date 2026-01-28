@@ -68,6 +68,7 @@ def ask_ollama(prompt: str) -> str:
             json={
                 "model": OLLAMA_MODEL,
                 "prompt": prompt,
+                "system": "Отвечай кратко и по делу на русском языке.",
                 "stream": False,
             },
             timeout=60,
