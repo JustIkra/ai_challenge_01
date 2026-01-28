@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Voice Agent: Speech -> LLM -> Text"""
 
-import sounddevice as sd
+import subprocess
+import time
+
 import numpy as np
+import pyperclip
 import requests
+import sounddevice as sd
 import whisper
 from pynput import keyboard
 
@@ -76,6 +80,18 @@ def ask_ollama(prompt: str) -> str:
         return f"Error: {e}"
 
 
+def paste_response(text: str):
+    """Copy text to clipboard and paste via Cmd+V."""
+    pyperclip.copy(text)
+    time.sleep(0.1)  # Small delay for clipboard
+
+    # Simulate Cmd+V using AppleScript (most reliable for macOS)
+    subprocess.run([
+        "osascript", "-e",
+        'tell application "System Events" to keystroke "v" using command down'
+    ], check=True)
+
+
 def audio_callback(indata, frames, time, status):
     """Callback for audio stream."""
     if is_recording:
@@ -111,7 +127,9 @@ def main():
                     print(f'"{text}"')
                     print("Thinking...")
                     response = ask_ollama(text)
-                    print(f"Response: {response}")
+                    print(f"Response: {response[:50]}...")  # Preview
+                    paste_response(response)
+                    print("Pasted!")
                 else:
                     print("Could not transcribe")
             else:
