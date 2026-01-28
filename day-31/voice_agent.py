@@ -3,12 +3,17 @@
 
 import sounddevice as sd
 import numpy as np
+import requests
 import whisper
 from pynput import keyboard
 
 # Audio settings
 SAMPLE_RATE = 16000
 CHANNELS = 1
+
+# Ollama settings
+OLLAMA_URL = "http://localhost:11434/api/generate"
+OLLAMA_MODEL = "qwen2.5:7b"
 
 # State
 is_recording = False
@@ -51,6 +56,26 @@ def transcribe(audio: np.ndarray) -> str:
     return result["text"].strip()
 
 
+def ask_ollama(prompt: str) -> str:
+    """Send prompt to Ollama and get response."""
+    try:
+        response = requests.post(
+            OLLAMA_URL,
+            json={
+                "model": OLLAMA_MODEL,
+                "prompt": prompt,
+                "stream": False,
+            },
+            timeout=60,
+        )
+        response.raise_for_status()
+        return response.json()["response"].strip()
+    except requests.exceptions.ConnectionError:
+        return "Ollama unavailable. Run: docker-compose up -d ollama"
+    except Exception as e:
+        return f"Error: {e}"
+
+
 def audio_callback(indata, frames, time, status):
     """Callback for audio stream."""
     if is_recording:
@@ -79,11 +104,14 @@ def main():
     def on_release(key):
         if key == keyboard.Key.space:
             audio = stop_recording()
-            if len(audio) > SAMPLE_RATE * 0.5:  # At least 0.5 sec
+            if len(audio) > SAMPLE_RATE * 0.5:
                 print("Transcribing...")
                 text = transcribe(audio)
                 if text:
                     print(f'"{text}"')
+                    print("Thinking...")
+                    response = ask_ollama(text)
+                    print(f"Response: {response}")
                 else:
                     print("Could not transcribe")
             else:
