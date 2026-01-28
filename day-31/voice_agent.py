@@ -3,6 +3,7 @@
 
 import sounddevice as sd
 import numpy as np
+import whisper
 from pynput import keyboard
 
 # Audio settings
@@ -12,6 +13,11 @@ CHANNELS = 1
 # State
 is_recording = False
 audio_frames = []
+
+# Whisper model (loaded once at startup)
+print("Loading Whisper model...")
+whisper_model = whisper.load_model("base")
+print("Model loaded\n")
 
 
 def start_recording():
@@ -29,6 +35,20 @@ def stop_recording() -> np.ndarray:
     if not audio_frames:
         return np.array([])
     return np.concatenate(audio_frames)
+
+
+def transcribe(audio: np.ndarray) -> str:
+    """Transcribe audio using Whisper."""
+    # Whisper expects float32 audio normalized to [-1, 1]
+    audio = audio.astype(np.float32)
+
+    # Transcribe
+    result = whisper_model.transcribe(
+        audio,
+        language="ru",
+        fp16=False,  # M1/M2/M3 doesn't support fp16
+    )
+    return result["text"].strip()
 
 
 def audio_callback(indata, frames, time, status):
@@ -59,10 +79,15 @@ def main():
     def on_release(key):
         if key == keyboard.Key.space:
             audio = stop_recording()
-            if len(audio) > 0:
-                print(f"Recorded {len(audio) / SAMPLE_RATE:.1f} sec")
+            if len(audio) > SAMPLE_RATE * 0.5:  # At least 0.5 sec
+                print("Transcribing...")
+                text = transcribe(audio)
+                if text:
+                    print(f'"{text}"')
+                else:
+                    print("Could not transcribe")
             else:
-                print("Empty recording")
+                print("Recording too short")
 
     with keyboard.Listener(on_press=on_press, on_release=on_release) as listener:
         try:
